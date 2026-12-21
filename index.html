@@ -566,8 +566,8 @@ function ilustracion(r, W=156, H=200){
   _ilusCache.set(clave, svg);
   return svg;
 }
-/* Fotos de los platos del recetario (fotos/01.jpg … en el mismo orden que RECETARIO) */
-const FOTO_DE = new Map(RECETARIO.map((f,i) => [f[0].toLowerCase(), `fotos/${String(i+1).padStart(2,"0")}.jpg`]));
+/* Fotos de los platos del recetario (01.jpg … en el mismo orden que RECETARIO) */
+const FOTO_DE = new Map(RECETARIO.map((f,i) => [f[0].toLowerCase(), `${String(i+1).padStart(2,"0")}.jpg`]));
 function fotoBase(r){ return FOTO_DE.get((r.nombre||"").toLowerCase().replace(/\s*\(mi versión\)\s*$/,"")) || null; }
 function imagenReceta(r, W, H){
   const src = r.foto || fotoBase(r);
